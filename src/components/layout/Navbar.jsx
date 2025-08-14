@@ -41,7 +41,7 @@ export default function Navbar() {
           </Link>
 
           <div className="hidden md:flex items-center gap-6">
-            <Link to="/find-work" className="text-text-primary hover:text-primary transition">Find Work</Link>
+            <Link to="/all-jobs" className="text-text-primary hover:text-primary transition">Browse Jobs</Link>
             <Link to="/profile" className="text-text-primary hover:text-primary transition">Profile</Link>
             <Link to="/about" className="text-text-primary hover:text-primary transition">About</Link>
 

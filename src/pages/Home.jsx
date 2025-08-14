@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import Hero from "../components/home/Hero";
 import TrustedBar from "../components/home/TrustedBar";
 import CategoryPill from "../components/home/CategoryPill";
@@ -27,12 +28,12 @@ export default function Home() {
             <h2 className="text-2xl font-bold text-text-primary">Explore categories</h2>
             <div className="flex gap-2 flex-wrap">
               {categories.map(c => (
-                <CategoryPill key={c} label={c} active={activeCat===c} onClick={()=>setActiveCat(c)} />
+                <CategoryPill key={c} label={c} active={activeCat === c} onClick={() => setActiveCat(c)} />
               ))}
             </div>
           </div>
           <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {filtered.map((card, idx)=>(
+            {filtered.map((card, idx) => (
               <ServiceCard key={idx} {...card} />
             ))}
           </div>
@@ -43,8 +44,23 @@ export default function Home() {
           <h3 className="text-2xl font-bold text-text-primary">Ready to start?</h3>
           <p className="text-text-secondary mt-2">Post a job or create your freelancer profile in minutes.</p>
           <div className="mt-6 flex gap-3 justify-center">
-            <a href="#" className="px-5 py-3 bg-primary hover:bg-primary-hover text-white rounded-lg">Post a Job</a>
-            <a href="#" className="px-5 py-3 border border-secondary text-secondary hover:bg-secondary hover:text-white rounded-lg">Create Profile</a>
+            <Link
+              to="/jobs"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+
+              className="px-5 py-3 bg-primary hover:bg-primary-hover text-white rounded-lg"
+            >
+              Post a Job
+            </Link>
+
+            <Link
+              to="/profile"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+
+              className="px-5 py-3 border border-secondary text-secondary hover:bg-secondary hover:text-white rounded-lg"
+            >
+              Create Profile
+            </Link>
           </div>
         </div>
       </section>
