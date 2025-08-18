@@ -16,7 +16,9 @@ export default function Hero({ onSearch }) {
                         <Link to="/freelancers">
                             <Button variant="primary" text="Find Talent" />
                         </Link>
-                        <Button variant="secondary" text="Find Work" />
+                        <Link to="/all-jobs">
+                            <Button variant="secondary" text="Find Work" />
+                        </Link>
                     </div>
                     <div className="mt-8">
                         <div className="flex items-stretch bg-white border border-gray-300 rounded-xl overflow-hidden">

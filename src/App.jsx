@@ -7,6 +7,7 @@ import Profile from "./pages/Profile";
 import Job from "./pages/jobs/Job";
 import MyJobs from "./pages/jobs/MyJobs";
 import AllJobs from "./pages/jobs/AllJobs";
+import JobDetails from "./pages/jobs/JobDetails";
 import UpdateJob from "./pages/jobs/UpdateJob";
 import MyGigs from "./pages/gigs/MyGigs";
 import AddGig from "./pages/gigs/AddGig";
@@ -32,6 +33,7 @@ export default function App() {
         <Route path="/my-jobs" element={<MyJobs />} />
         <Route path="/all-jobs" element={<AllJobs />} />
         <Route path="/jobs/update/:id" element={<UpdateJob />} />
+        <Route path="/job/:id" element={<JobDetails />} />
         <Route path="/my-gigs" element={<MyGigs />} />
         <Route path="/add-gig" element={<AddGig />} />
         <Route path="/edit-gig/:id" element={<EditGig />} />
