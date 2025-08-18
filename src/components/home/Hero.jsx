@@ -1,4 +1,5 @@
 import Button from "../ui/Button";
+import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import heroImage from "../../assets/hero1.jpg"; 
@@ -12,7 +13,9 @@ export default function Hero({ onSearch }) {
                     <h1 className="text-4xl lg:text-5xl font-extrabold text-secondary leading-tight">Find the right talent for your next project</h1>
                     <p className="mt-4 text-text-secondary text-lg">Hire vetted freelancers or discover local gigs in minutes. Simple, fast, and built for results.</p>
                     <div className="mt-6 flex gap-3">
-                        <Button variant="primary" text="Find Talent" />
+                        <Link to="/freelancers">
+                            <Button variant="primary" text="Find Talent" />
+                        </Link>
                         <Button variant="secondary" text="Find Work" />
                     </div>
                     <div className="mt-8">
