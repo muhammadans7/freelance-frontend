@@ -28,17 +28,20 @@ export default function AllJobs() {
                         description: "Create a marketplace web app using React and Django.",
                         clientName: "Bob Smith"
                     },
-                     {
+
+                    {
                         id: 3,
                         title: "Fullstack Marketplace App",
                         description: "Create a marketplace web app using React and Django.",
                         clientName: "Bob Smith"
-                    }, {
+                    },
+                    {
                         id: 3,
                         title: "Fullstack Marketplace App",
                         description: "Create a marketplace web app using React and Django.",
                         clientName: "Bob Smith"
-                    }, {
+                    },
+                    {
                         id: 3,
                         title: "Fullstack Marketplace App",
                         description: "Create a marketplace web app using React and Django.",
