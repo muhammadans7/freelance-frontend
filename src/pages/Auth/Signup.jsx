@@ -178,7 +178,6 @@ export default function Signup() {
               }`}
             >
               <option value="">Select a role</option>
-              <option value="user">User</option>
               <option value="freelancer">Freelancer</option>
               <option value="client">Client</option>
             </select>
