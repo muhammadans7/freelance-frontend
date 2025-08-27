@@ -1,4 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 import Navbar from "./components/layout/Navbar";
 import { AuthProvider } from "./context/AuthContext";
@@ -28,6 +30,8 @@ import FreelancerDetails from "./pages/freelancers/FreelancerDetails";
 
 import ProposalList from "./pages/proposals/ProposalList";
 import SubmitProposal from "./pages/proposals/SubmitProposal";
+import JobProposals from "./pages/proposals/JobProposals";
+import ClientProposalsOverview from "./pages/proposals/ClientProposalsOverview";
 
 export default function App() {
   return (
@@ -61,7 +65,27 @@ export default function App() {
           <Route path="/freelancer/:id" element={<FreelancerDetails />} />
           <Route path="/proposals" element={<ProposalList />} />
           <Route path="/submit-proposal" element={<SubmitProposal />} />
+          <Route
+            path="/client/jobs/:jobId/proposals"
+            element={<JobProposals />}
+          />
+          <Route
+            path="/client/proposals-overview"
+            element={<ClientProposalsOverview />}
+          />
         </Routes>
+        <ToastContainer
+          position="top-right"
+          autoClose={5000}
+          hideProgressBar={false}
+          newestOnTop={false}
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+          theme="light"
+        />
       </Router>
     </AuthProvider>
   );

@@ -69,7 +69,6 @@ export async function apiFetch(path, options = {}, attemptRefresh = true) {
   }
 
   if (!res.ok) {
-
     if (res.status === 401 && attemptRefresh) {
       try {
         await doRefresh();
@@ -79,9 +78,7 @@ export async function apiFetch(path, options = {}, attemptRefresh = true) {
           tokenStore.clearToken();
           tokenStore.clearRefreshToken();
         } catch (e) {}
-        try {
-          if (typeof window !== "undefined") window.location.href = "/login";
-        } catch (e) {}
+        // Don't automatically redirect - let components handle auth failures
         const err = new Error("Unauthorized");
         err.status = 401;
         err.data = { message: "Unauthorized" };
@@ -98,9 +95,47 @@ export async function apiFetch(path, options = {}, attemptRefresh = true) {
   return data;
 }
 
+// Public API fetch that doesn't send authentication headers
+export async function publicApiFetch(path, options = {}) {
+  const url = buildUrl(path);
+  const defaultHeaders = { "Content-Type": "application/json" };
+  const headers = {
+    ...defaultHeaders,
+    ...(options.headers || {}),
+  };
+  const opts = { ...options, headers };
+
+  if (
+    opts.body &&
+    typeof opts.body === "object" &&
+    !(opts.body instanceof FormData)
+  ) {
+    opts.body = JSON.stringify(opts.body);
+  }
+
+  const res = await fetch(url, opts);
+  const contentType = res.headers.get("content-type") || "";
+  let data = null;
+  if (contentType.includes("application/json")) {
+    data = await res.json();
+  } else {
+    data = await res.text();
+  }
+
+  if (!res.ok) {
+    const err = new Error(data?.detail || res.statusText);
+    err.status = res.status;
+    err.data = data;
+    throw err;
+  }
+
+  return data;
+}
+
 export default {
   buildUrl,
   apiFetch,
+  publicApiFetch,
   setToken: tokenStore.setToken,
   getToken: tokenStore.getToken,
   setRefreshToken: tokenStore.setRefreshToken,

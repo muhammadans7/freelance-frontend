@@ -24,7 +24,13 @@ export default function MyJobs() {
         setJobs(response.jobs || []);
       } catch (err) {
         console.error("Error fetching jobs:", err);
-        setError("Unable to load jobs. Please try again later.");
+        const errorMessage =
+          err?.error ||
+          err?.message ||
+          err?.data?.error ||
+          err?.data?.message ||
+          "Unable to load jobs. Please try again later.";
+        setError(errorMessage);
       } finally {
         setLoading(false);
       }
@@ -58,7 +64,12 @@ export default function MyJobs() {
   };
 
   const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
+    if (!dateString) return "N/A";
+
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) return "N/A";
+
+    return date.toLocaleDateString("en-US", {
       year: "numeric",
       month: "long",
       day: "numeric",
@@ -233,25 +244,35 @@ export default function MyJobs() {
                     </div>
                   )}
 
-                  <div className="flex gap-2">
-                    <Link
-                      to={`/job/${job.id}`}
-                      className="flex-1 px-4 py-2 text-center bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium"
-                    >
-                      View Details
-                    </Link>
-                    <button
-                      onClick={() => navigate(`/jobs/update/${job.id}`)}
-                      className="flex-1 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-sm font-medium"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      onClick={() => openDeleteModal(job.id, job.title)}
-                      className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors text-sm font-medium"
-                    >
-                      Delete
-                    </button>
+                  <div className="flex flex-col gap-2">
+                    <div className="flex gap-2">
+                      <Link
+                        to={`/job/${job.id}`}
+                        className="flex-1 px-4 py-2 text-center bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium"
+                      >
+                        View Details
+                      </Link>
+                      <Link
+                        to={`/client/jobs/${job.id}/proposals`}
+                        className="flex-1 px-4 py-2 text-center bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors text-sm font-medium"
+                      >
+                        View Proposals
+                      </Link>
+                    </div>
+                    <div className="flex gap-2">
+                      <button
+                        onClick={() => navigate(`/jobs/update/${job.id}`)}
+                        className="flex-1 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-sm font-medium"
+                      >
+                        Edit
+                      </button>
+                      <button
+                        onClick={() => openDeleteModal(job.id, job.title)}
+                        className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors text-sm font-medium"
+                      >
+                        Delete
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>

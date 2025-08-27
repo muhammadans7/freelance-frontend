@@ -63,29 +63,41 @@ export default function AllJobs() {
           {jobs.map((job, index) => (
             <div
               key={job.id || index}
-              className="bg-white shadow-md rounded-lg p-6 border border-green-200 hover:shadow-lg transition"
+              className="bg-white shadow-md rounded-lg border border-green-200 hover:shadow-lg transition flex flex-col h-full"
             >
-              <h2 className="text-xl font-semibold text-green-800 mb-2">
-                {job.title}
-              </h2>
-              <p className="text-gray-600 mb-4">{job.description}</p>
-              {job.budget && (
-                <p className="text-sm text-green-600 font-semibold mb-2">
-                  Budget: ${job.budget}
+              <div className="p-6 flex-1 flex flex-col">
+                <h2 className="text-xl font-semibold text-green-800 mb-2">
+                  {job.title}
+                </h2>
+                <p className="text-gray-600 mb-4 flex-1 line-clamp-3">
+                  {job.description}
                 </p>
-              )}
-              {job.deadline && (
-                <p className="text-sm text-gray-500 mb-4">
-                  Deadline: {new Date(job.deadline).toLocaleDateString()}
-                </p>
-              )}
 
-              <Link
-                to={`/job/${job.id}`}
-                className="px-4 py-2 bg-green-700 text-white rounded-lg hover:bg-green-800 transition inline-block text-center"
-              >
-                View Details
-              </Link>
+                <div className="space-y-2 mb-4">
+                  {job.budget && (
+                    <p className="text-sm text-green-600 font-semibold">
+                      Budget: ${job.budget}
+                    </p>
+                  )}
+                  {job.deadline && (
+                    <p className="text-sm text-gray-500">
+                      Deadline: {new Date(job.deadline).toLocaleDateString()}
+                    </p>
+                  )}
+                  {job.category && (
+                    <span className="inline-block px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">
+                      {job.category}
+                    </span>
+                  )}
+                </div>
+
+                <Link
+                  to={`/job/${job.id}`}
+                  className="px-4 py-2 bg-green-700 text-white rounded-lg hover:bg-green-800 transition inline-block text-center mt-auto"
+                >
+                  View Details
+                </Link>
+              </div>
             </div>
           ))}
         </div>

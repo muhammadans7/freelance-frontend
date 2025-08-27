@@ -19,7 +19,8 @@ function ProposalList() {
         const response = await api.apiFetch("/api/my-proposals/", {
           method: "GET",
         });
-        setProposals(response.proposals || []);
+        // Backend returns data directly as an array, not wrapped in a proposals property
+        setProposals(response || []);
       } catch (err) {
         console.error("Error fetching proposals:", err);
         setError("Unable to load proposals. Please try again later.");

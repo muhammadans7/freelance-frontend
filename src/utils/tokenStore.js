@@ -60,8 +60,12 @@ export function setToken(t, { persist = true } = {}) {
 
 export function clearToken() {
   accessToken = null;
+  refreshToken = null;
   try {
-    if (typeof window !== "undefined") localStorage.removeItem(ACCESS_KEY);
+    if (typeof window !== "undefined") {
+      localStorage.removeItem(ACCESS_KEY);
+      localStorage.removeItem(REFRESH_KEY);
+    }
   } catch (e) {}
   listeners.forEach((fn) => {
     try {
@@ -100,6 +104,22 @@ export function clearRefreshToken() {
   listeners.forEach((fn) => {
     try {
       fn(accessToken);
+    } catch (e) {}
+  });
+}
+
+export function clearAllTokens() {
+  accessToken = null;
+  refreshToken = null;
+  try {
+    if (typeof window !== "undefined") {
+      localStorage.removeItem(ACCESS_KEY);
+      localStorage.removeItem(REFRESH_KEY);
+    }
+  } catch (e) {}
+  listeners.forEach((fn) => {
+    try {
+      fn(null);
     } catch (e) {}
   });
 }
@@ -151,5 +171,6 @@ export default {
   getRefreshToken,
   setRefreshToken,
   clearRefreshToken,
+  clearAllTokens,
   subscribe,
 };
