@@ -29,6 +29,7 @@ import AllFreelancers from "./pages/freelancers/AllFreelancers";
 import FreelancerDetails from "./pages/freelancers/FreelancerDetails";
 
 import ProposalList from "./pages/proposals/ProposalList";
+import ProposalDetail from "./pages/proposals/ProposalDetail";
 import SubmitProposal from "./pages/proposals/SubmitProposal";
 import JobProposals from "./pages/proposals/JobProposals";
 import ClientProposalsOverview from "./pages/proposals/ClientProposalsOverview";
@@ -64,6 +65,7 @@ export default function App() {
           <Route path="/freelancers" element={<AllFreelancers />} />
           <Route path="/freelancer/:id" element={<FreelancerDetails />} />
           <Route path="/proposals" element={<ProposalList />} />
+          <Route path="/proposals/:id" element={<ProposalDetail />} />
           <Route path="/submit-proposal" element={<SubmitProposal />} />
           <Route
             path="/client/jobs/:jobId/proposals"

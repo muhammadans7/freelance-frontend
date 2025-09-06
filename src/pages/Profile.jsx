@@ -24,6 +24,11 @@ export default function Profile() {
   const [editing, setEditing] = useState(false);
   const [userRole, setUserRole] = useState(null);
 
+  // Controlled input states for array fields
+  const [skillInput, setSkillInput] = useState("");
+  const [languageInput, setLanguageInput] = useState("");
+  const [projectTypeInput, setProjectTypeInput] = useState("");
+
   useEffect(() => {
     let mounted = true;
     (async () => {
@@ -80,12 +85,13 @@ export default function Profile() {
     setFormData((s) => ({ ...s, [fieldName]: value }));
   };
 
-  const addArrayItem = (fieldName, item) => {
-    if (item.trim() && !formData[fieldName].includes(item.trim())) {
-      setFormData((s) => ({
-        ...s,
-        [fieldName]: [...s[fieldName], item.trim()],
+  const addArrayItem = (field, input, setInput) => {
+    if (input.trim() && !formData[field].includes(input.trim())) {
+      setFormData((prev) => ({
+        ...prev,
+        [field]: [...prev[field], input.trim()],
       }));
+      setInput(""); // Clear the input after adding
     }
   };
 
@@ -144,7 +150,6 @@ export default function Profile() {
       });
       const res = await api.apiFetch("/api/my-profile/", { method: "GET" });
       setProfile(res);
-      setBanner({ type: "success", text: "Profile created" });
     } catch (err) {
       setBanner({
         type: "error",
@@ -162,13 +167,26 @@ export default function Profile() {
 
   const handleCancelEdit = () => {
     setEditing(false);
+    setBanner(null);
     if (profile) {
       setFormData({
         full_name: profile.full_name || "",
         bio: profile.bio || "",
         hourly_rate: profile.hourly_rate || "",
+        niche: profile.niche || "",
+        skills: profile.skills || [],
+        experience_level: profile.experience_level || "",
+        years_of_experience: profile.years_of_experience || "",
+        languages: profile.languages || [],
+        preferred_project_types: profile.preferred_project_types || [],
+        minimum_project_budget: profile.minimum_project_budget || "",
+        response_time: profile.response_time || "",
       });
     }
+    // Reset input states
+    setSkillInput("");
+    setLanguageInput("");
+    setProjectTypeInput("");
   };
 
   const handleUpdateProfile = async () => {
@@ -219,7 +237,6 @@ export default function Profile() {
       });
       const res = await api.apiFetch("/api/my-profile/", { method: "GET" });
       setProfile(res);
-      setBanner({ type: "success", text: "Profile updated" });
       setEditing(false);
     } catch (err) {
       setBanner({
@@ -407,9 +424,26 @@ export default function Profile() {
 
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Skills (Press Enter to add)
+                        Skills
                       </label>
-                      <div className="flex flex-wrap gap-2 mb-2">
+                      <div className="flex gap-2 mb-2">
+                        <input
+                          value={skillInput}
+                          onChange={(e) => setSkillInput(e.target.value)}
+                          placeholder="Add a skill (e.g., React, Python)"
+                          className="flex-1 p-3 border border-green-300 rounded focus:outline-none focus:ring-2 focus:ring-green-400"
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            addArrayItem("skills", skillInput, setSkillInput)
+                          }
+                          className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600 transition-colors"
+                        >
+                          Add
+                        </button>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
                         {formData.skills.map((skill, index) => (
                           <span
                             key={index}
@@ -426,24 +460,34 @@ export default function Profile() {
                           </span>
                         ))}
                       </div>
-                      <input
-                        placeholder="Add a skill (e.g., React, Python)"
-                        onKeyPress={(e) => {
-                          if (e.key === "Enter") {
-                            e.preventDefault();
-                            addArrayItem("skills", e.target.value);
-                            e.target.value = "";
-                          }
-                        }}
-                        className="w-full p-3 border border-green-300 rounded focus:outline-none focus:ring-2 focus:ring-green-400"
-                      />
                     </div>
 
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Languages (Press Enter to add)
+                        Languages
                       </label>
-                      <div className="flex flex-wrap gap-2 mb-2">
+                      <div className="flex gap-2 mb-2">
+                        <input
+                          value={languageInput}
+                          onChange={(e) => setLanguageInput(e.target.value)}
+                          placeholder="Add a language (e.g., English, Spanish)"
+                          className="flex-1 p-3 border border-green-300 rounded focus:outline-none focus:ring-2 focus:ring-green-400"
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            addArrayItem(
+                              "languages",
+                              languageInput,
+                              setLanguageInput
+                            )
+                          }
+                          className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors"
+                        >
+                          Add
+                        </button>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
                         {formData.languages.map((language, index) => (
                           <span
                             key={index}
@@ -462,24 +506,34 @@ export default function Profile() {
                           </span>
                         ))}
                       </div>
-                      <input
-                        placeholder="Add a language (e.g., English, Spanish)"
-                        onKeyPress={(e) => {
-                          if (e.key === "Enter") {
-                            e.preventDefault();
-                            addArrayItem("languages", e.target.value);
-                            e.target.value = "";
-                          }
-                        }}
-                        className="w-full p-3 border border-green-300 rounded focus:outline-none focus:ring-2 focus:ring-green-400"
-                      />
                     </div>
 
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Preferred Project Types (Press Enter to add)
+                        Preferred Project Types
                       </label>
-                      <div className="flex flex-wrap gap-2 mb-2">
+                      <div className="flex gap-2 mb-2">
+                        <input
+                          value={projectTypeInput}
+                          onChange={(e) => setProjectTypeInput(e.target.value)}
+                          placeholder="Add project type (e.g., Short-term, Long-term)"
+                          className="flex-1 p-3 border border-green-300 rounded focus:outline-none focus:ring-2 focus:ring-green-400"
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            addArrayItem(
+                              "preferred_project_types",
+                              projectTypeInput,
+                              setProjectTypeInput
+                            )
+                          }
+                          className="px-4 py-2 bg-purple-500 text-white rounded hover:bg-purple-600 transition-colors"
+                        >
+                          Add
+                        </button>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
                         {formData.preferred_project_types.map((type, index) => (
                           <span
                             key={index}
@@ -501,20 +555,6 @@ export default function Profile() {
                           </span>
                         ))}
                       </div>
-                      <input
-                        placeholder="Add project type (e.g., Short-term, Long-term)"
-                        onKeyPress={(e) => {
-                          if (e.key === "Enter") {
-                            e.preventDefault();
-                            addArrayItem(
-                              "preferred_project_types",
-                              e.target.value
-                            );
-                            e.target.value = "";
-                          }
-                        }}
-                        className="w-full p-3 border border-green-300 rounded focus:outline-none focus:ring-2 focus:ring-green-400"
-                      />
                     </div>
 
                     <input
@@ -624,9 +664,26 @@ export default function Profile() {
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Skills (Press Enter to add)
+                      Skills
                     </label>
-                    <div className="flex flex-wrap gap-2 mb-2">
+                    <div className="flex gap-2 mb-2">
+                      <input
+                        value={skillInput}
+                        onChange={(e) => setSkillInput(e.target.value)}
+                        placeholder="Add a skill (e.g., React, Python)"
+                        className="flex-1 p-3 border border-green-300 rounded focus:outline-none focus:ring-2 focus:ring-green-400"
+                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          addArrayItem("skills", skillInput, setSkillInput)
+                        }
+                        className="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600 transition-colors"
+                      >
+                        Add
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
                       {formData.skills.map((skill, index) => (
                         <span
                           key={index}
@@ -643,24 +700,34 @@ export default function Profile() {
                         </span>
                       ))}
                     </div>
-                    <input
-                      placeholder="Add a skill (e.g., React, Python)"
-                      onKeyPress={(e) => {
-                        if (e.key === "Enter") {
-                          e.preventDefault();
-                          addArrayItem("skills", e.target.value);
-                          e.target.value = "";
-                        }
-                      }}
-                      className="w-full p-3 border border-green-300 rounded focus:outline-none focus:ring-2 focus:ring-green-400"
-                    />
                   </div>
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Languages (Press Enter to add)
+                      Languages
                     </label>
-                    <div className="flex flex-wrap gap-2 mb-2">
+                    <div className="flex gap-2 mb-2">
+                      <input
+                        value={languageInput}
+                        onChange={(e) => setLanguageInput(e.target.value)}
+                        placeholder="Add a language (e.g., English, Spanish)"
+                        className="flex-1 p-3 border border-green-300 rounded focus:outline-none focus:ring-2 focus:ring-green-400"
+                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          addArrayItem(
+                            "languages",
+                            languageInput,
+                            setLanguageInput
+                          )
+                        }
+                        className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors"
+                      >
+                        Add
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
                       {formData.languages.map((language, index) => (
                         <span
                           key={index}
@@ -677,24 +744,34 @@ export default function Profile() {
                         </span>
                       ))}
                     </div>
-                    <input
-                      placeholder="Add a language (e.g., English, Spanish)"
-                      onKeyPress={(e) => {
-                        if (e.key === "Enter") {
-                          e.preventDefault();
-                          addArrayItem("languages", e.target.value);
-                          e.target.value = "";
-                        }
-                      }}
-                      className="w-full p-3 border border-green-300 rounded focus:outline-none focus:ring-2 focus:ring-green-400"
-                    />
                   </div>
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Preferred Project Types (Press Enter to add)
+                      Preferred Project Types
                     </label>
-                    <div className="flex flex-wrap gap-2 mb-2">
+                    <div className="flex gap-2 mb-2">
+                      <input
+                        value={projectTypeInput}
+                        onChange={(e) => setProjectTypeInput(e.target.value)}
+                        placeholder="Add project type (e.g., Short-term, Long-term)"
+                        className="flex-1 p-3 border border-green-300 rounded focus:outline-none focus:ring-2 focus:ring-green-400"
+                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          addArrayItem(
+                            "preferred_project_types",
+                            projectTypeInput,
+                            setProjectTypeInput
+                          )
+                        }
+                        className="px-4 py-2 bg-purple-500 text-white rounded hover:bg-purple-600 transition-colors"
+                      >
+                        Add
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
                       {formData.preferred_project_types.map((type, index) => (
                         <span
                           key={index}
@@ -713,20 +790,6 @@ export default function Profile() {
                         </span>
                       ))}
                     </div>
-                    <input
-                      placeholder="Add project type (e.g., Short-term, Long-term)"
-                      onKeyPress={(e) => {
-                        if (e.key === "Enter") {
-                          e.preventDefault();
-                          addArrayItem(
-                            "preferred_project_types",
-                            e.target.value
-                          );
-                          e.target.value = "";
-                        }
-                      }}
-                      className="w-full p-3 border border-green-300 rounded focus:outline-none focus:ring-2 focus:ring-green-400"
-                    />
                   </div>
 
                   <input
