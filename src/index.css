@@ -1,6 +1,21 @@
 @import "@fortawesome/fontawesome-free/css/all.min.css";
 
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Smooth category switching animations */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.4s ease-out;
+}

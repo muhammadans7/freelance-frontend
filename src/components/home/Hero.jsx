@@ -1,12 +1,10 @@
 import Button from "../ui/Button";
 import { Link } from "react-router-dom";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import heroImage from "../../assets/hero1.jpg";
 import { useState, useEffect } from "react";
 import api from "../../utils/api";
 
-export default function Hero({ onSearch }) {
+export default function Hero() {
   const [userRole, setUserRole] = useState(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
@@ -62,47 +60,155 @@ export default function Hero({ onSearch }) {
             Your next big project or career milestone is just a click away.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-            {isAuthenticated &&
-              userRole &&
-              userRole.toLowerCase() === "client" && (
-                <Link
-                  to="/freelancers"
-                  className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
-                >
-                  Find Top Talent
-                </Link>
-              )}
-            {isAuthenticated &&
-              userRole &&
-              userRole.toLowerCase() === "freelancer" && (
+          {/* Enhanced Call-to-Action Section */}
+          <div className="mt-10">
+            <div className="max-w-lg mx-auto lg:mx-0">
+              {/* Trust indicators */}
+              <div className="flex items-center justify-center lg:justify-start gap-6 mb-6">
+                <div className="flex items-center gap-2">
+                  <div className="flex -space-x-2">
+                    <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full border-2 border-white flex items-center justify-center text-white text-xs font-bold">
+                      A
+                    </div>
+                    <div className="w-8 h-8 bg-gradient-to-br from-green-500 to-teal-600 rounded-full border-2 border-white flex items-center justify-center text-white text-xs font-bold">
+                      B
+                    </div>
+                    <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-red-600 rounded-full border-2 border-white flex items-center justify-center text-white text-xs font-bold">
+                      C
+                    </div>
+                    <div className="w-8 h-8 bg-gray-200 rounded-full border-2 border-white flex items-center justify-center text-gray-600 text-xs font-bold">
+                      +
+                    </div>
+                  </div>
+                  <span className="text-sm text-gray-600 font-medium">
+                    Join 50K+ users
+                  </span>
+                </div>
+                <div className="flex items-center gap-1">
+                  {[...Array(5)].map((_, i) => (
+                    <svg
+                      key={i}
+                      className="w-4 h-4 text-yellow-400 fill-current"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                  ))}
+                  <span className="text-sm text-gray-600 ml-1">4.9/5</span>
+                </div>
+              </div>
+
+              {/* Action buttons */}
+              <div className="flex flex-col sm:flex-row gap-3">
                 <Link
                   to="/all-jobs"
-                  className="px-8 py-4 border-2 border-gray-300 text-gray-700 hover:border-blue-500 hover:text-blue-600 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105"
+                  className="group flex-1 px-6 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl text-center"
                 >
-                  Discover Jobs
+                  <span className="flex items-center justify-center gap-2">
+                    Explore Opportunities
+                    <svg
+                      className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M13 7l5 5m0 0l-5 5m5-5H6"
+                      />
+                    </svg>
+                  </span>
                 </Link>
-              )}
-          </div>
+                <Link
+                  to="/about"
+                  className="group flex-1 px-6 py-4 bg-white/80 backdrop-blur-sm border-2 border-gray-200 hover:border-blue-300 hover:bg-white text-gray-700 hover:text-blue-600 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 text-center"
+                >
+                  <span className="flex items-center justify-center gap-2">
+                    About FreelanceHub
+                    <svg
+                      className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                      />
+                    </svg>
+                  </span>
+                </Link>
+              </div>
 
-          {/* Enhanced Search Bar */}
-          <div className="mt-10">
-            <div className="relative max-w-lg mx-auto lg:mx-0">
-              <div className="flex items-center bg-white/80 backdrop-blur-sm border-2 border-gray-200 hover:border-blue-300 focus-within:border-blue-500 rounded-xl shadow-lg transition-all duration-300">
-                <div className="px-4 flex items-center">
-                  <FontAwesomeIcon
-                    icon={faMagnifyingGlass}
-                    className="text-gray-400 w-5 h-5"
-                  />
+              {/* Static feature highlights */}
+              <div className="grid grid-cols-2 gap-3 mt-6">
+                <div className="flex items-center gap-3 px-4 py-3 bg-white/60 backdrop-blur-sm rounded-xl border border-white/30">
+                  <div className="w-10 h-10 bg-gradient-to-br from-emerald-400 to-green-500 rounded-lg flex items-center justify-center">
+                    <svg
+                      className="w-5 h-5 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <div className="text-sm font-semibold text-gray-800">
+                      Verified
+                    </div>
+                    <div className="text-xs text-gray-600">Projects</div>
+                  </div>
                 </div>
-                <input
-                  onChange={(e) => onSearch?.(e.target.value)}
-                  placeholder="Search for jobs, skills, or companies..."
-                  className="flex-1 px-4 py-4 bg-transparent focus:outline-none text-gray-700 placeholder-gray-400"
-                />
-                <button className="px-6 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-r-xl hover:from-blue-700 hover:to-purple-700 transition-all duration-300 transform hover:scale-105">
-                  Search
-                </button>
+
+                <div className="flex items-center gap-3 px-4 py-3 bg-white/60 backdrop-blur-sm rounded-xl border border-white/30">
+                  <div className="w-10 h-10 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-lg flex items-center justify-center">
+                    <svg
+                      className="w-5 h-5 text-white"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M13 10V3L4 14h7v7l9-11h-7z"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <div className="text-sm font-semibold text-gray-800">
+                      Fast
+                    </div>
+                    <div className="text-xs text-gray-600">Matching</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Quick stats */}
+              <div className="mt-6 flex items-center justify-center lg:justify-start gap-8 text-sm text-gray-600">
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                  <span>24/7 Support</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
+                  <span>Secure Payments</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 bg-purple-500 rounded-full animate-pulse"></div>
+                  <span>Verified Talent</span>
+                </div>
               </div>
             </div>
           </div>

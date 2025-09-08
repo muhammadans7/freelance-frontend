@@ -8,10 +8,10 @@ import Footer from "../components/layout/Footer";
 import api from "../utils/api";
 
 export default function Home() {
-  const [query, setQuery] = useState("");
   const [activeCat, setActiveCat] = useState("All");
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [categoryLoading, setCategoryLoading] = useState(false);
   const [error, setError] = useState("");
   const [user, setUser] = useState(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -48,46 +48,47 @@ export default function Home() {
   };
 
   const fetchJobsByCategory = async (category) => {
-    setLoading(true);
+    setCategoryLoading(true);
     setError("");
-    try {
-      const categoryParam = category.toLowerCase();
-      // Use public API fetch for jobs since this endpoint doesn't require auth
-      const response = await api.publicApiFetch(
-        `/api/all-jobs/?category=${categoryParam}`,
-        {
-          method: "GET",
-        }
-      );
-      setJobs(response.jobs || []);
-    } catch (err) {
-      console.error("Error fetching jobs:", err);
-      setError("Unable to load jobs. Please try again later.");
-      setJobs([]);
-    } finally {
-      setLoading(false);
-    }
+
+    // Add a small delay to make transition smoother
+    setTimeout(async () => {
+      try {
+        const categoryParam = category.toLowerCase();
+        // Use public API fetch for jobs since this endpoint doesn't require auth
+        const response = await api.publicApiFetch(
+          `/api/all-jobs/?category=${categoryParam}`,
+          {
+            method: "GET",
+          }
+        );
+        setJobs(response.jobs || []);
+      } catch (err) {
+        console.error("Error fetching jobs:", err);
+        setError("Unable to load jobs. Please try again later.");
+        setJobs([]);
+      } finally {
+        // Add another small delay before hiding loading state
+        setTimeout(() => {
+          setCategoryLoading(false);
+          if (loading) setLoading(false);
+        }, 100);
+      }
+    }, 80);
   };
 
   const handleCategoryChange = (category) => {
     setActiveCat(category);
   };
 
-  const filteredJobs = jobs.filter(
-    (job) =>
-      job.title.toLowerCase().includes(query.toLowerCase()) ||
-      job.description.toLowerCase().includes(query.toLowerCase())
-  );
-
   // Apply limit for "All" category
-  const displayedJobs =
-    activeCat === "All" ? filteredJobs.slice(0, JOBS_LIMIT) : filteredJobs;
+  const displayedJobs = activeCat === "All" ? jobs.slice(0, JOBS_LIMIT) : jobs;
 
-  const hasMoreJobs = activeCat === "All" && filteredJobs.length > JOBS_LIMIT;
+  const hasMoreJobs = activeCat === "All" && jobs.length > JOBS_LIMIT;
 
   return (
     <div className="bg-gradient-to-br from-slate-50 via-gray-50 to-blue-50 min-h-screen">
-      <Hero onSearch={setQuery} />
+      <Hero />
       <TrustedBar />
 
       {/* Categories and Jobs Section */}
@@ -113,89 +114,102 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {loading ? (
-              <div className="col-span-full text-center py-12">
-                <div className="inline-flex items-center space-x-2">
-                  <div className="w-6 h-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
-                  <span className="text-gray-600 font-medium">
-                    Loading amazing opportunities...
-                  </span>
-                </div>
-              </div>
-            ) : error ? (
-              <div className="col-span-full text-center py-12">
-                <div className="bg-red-50 border border-red-200 rounded-lg p-6 max-w-md mx-auto">
-                  <div className="text-red-600 font-medium">{error}</div>
-                </div>
-              </div>
-            ) : displayedJobs.length === 0 ? (
-              <div className="col-span-full text-center py-12">
-                <div className="bg-gray-50 border border-gray-200 rounded-lg p-8 max-w-md mx-auto">
-                  <div className="text-gray-500 text-lg font-medium mb-2">
-                    No jobs found
-                  </div>
-                  <div className="text-gray-400">
-                    Try selecting a different category
+          <div className="mt-8 relative">
+            {/* Smooth transition container */}
+            <div
+              className={`grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 transition-all duration-300 ${
+                categoryLoading
+                  ? "opacity-50 transform scale-[0.98]"
+                  : "opacity-100 transform scale-100"
+              }`}
+            >
+              {loading ? (
+                <div className="col-span-full text-center py-12">
+                  <div className="inline-flex items-center space-x-2">
+                    <div className="w-6 h-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+                    <span className="text-gray-600 font-medium">
+                      Loading amazing opportunities...
+                    </span>
                   </div>
                 </div>
-              </div>
-            ) : (
-              displayedJobs.map((job) => (
-                <div
-                  key={job.id}
-                  className="group bg-white/80 backdrop-blur-sm rounded-xl shadow-sm hover:shadow-xl border border-white/20 p-6 flex flex-col h-full transition-all duration-300 hover:scale-[1.02] hover:bg-white"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-300">
-                      <span className="text-white font-bold text-lg">
-                        {job.category
-                          ? job.category.charAt(0).toUpperCase()
-                          : "J"}
-                      </span>
+              ) : error ? (
+                <div className="col-span-full text-center py-12">
+                  <div className="bg-red-50 border border-red-200 rounded-lg p-6 max-w-md mx-auto">
+                    <div className="text-red-600 font-medium">{error}</div>
+                  </div>
+                </div>
+              ) : displayedJobs.length === 0 ? (
+                <div className="col-span-full text-center py-12">
+                  <div className="bg-gray-50 border border-gray-200 rounded-lg p-8 max-w-md mx-auto">
+                    <div className="text-gray-500 text-lg font-medium mb-2">
+                      No jobs found
                     </div>
-                    <div className="flex-1">
-                      <h3 className="text-lg font-semibold text-gray-900 group-hover:text-blue-900 transition-colors duration-300">
-                        {job.title}
-                      </h3>
-                      <p className="text-sm text-gray-500 mt-1">
-                        {job.category || "General"}
-                      </p>
+                    <div className="text-gray-400">
+                      Try selecting a different category
                     </div>
                   </div>
-                  <div className="mt-4 text-sm text-gray-600 flex-1">
-                    <p className="line-clamp-2 leading-relaxed">
-                      {job.description}
-                    </p>
-                    <div className="mt-4 space-y-2">
-                      {job.budget && (
-                        <div className="flex items-center space-x-2">
-                          <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                          <p className="text-green-600 font-semibold">
-                            Budget: ${job.budget}
-                          </p>
-                        </div>
-                      )}
-                      {job.deadline && (
-                        <div className="flex items-center space-x-2">
-                          <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                          <p className="text-gray-600">
-                            Deadline:{" "}
-                            {new Date(job.deadline).toLocaleDateString()}
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                  <Link
-                    to={`/job/${job.id}`}
-                    className="mt-6 w-full px-4 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-lg text-center font-medium transition-all duration-300 transform group-hover:scale-105 shadow-md hover:shadow-lg"
+                </div>
+              ) : (
+                displayedJobs.map((job, index) => (
+                  <div
+                    key={job.id}
+                    className="group bg-white/80 backdrop-blur-sm rounded-xl shadow-sm hover:shadow-xl border border-white/20 p-6 flex flex-col h-full transition-all duration-300 hover:scale-[1.02] hover:bg-white animate-fadeInUp"
+                    style={{
+                      animationDelay: `${index * 50}ms`,
+                      animationFillMode: "both",
+                    }}
                   >
-                    View Details
-                  </Link>
-                </div>
-              ))
-            )}
+                    <div className="flex items-center gap-3">
+                      <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-300">
+                        <span className="text-white font-bold text-lg">
+                          {job.category
+                            ? job.category.charAt(0).toUpperCase()
+                            : "J"}
+                        </span>
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="text-lg font-semibold text-gray-900 group-hover:text-blue-900 transition-colors duration-300">
+                          {job.title}
+                        </h3>
+                        <p className="text-sm text-gray-500 mt-1">
+                          {job.category || "General"}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="mt-4 text-sm text-gray-600 flex-1">
+                      <p className="line-clamp-2 leading-relaxed">
+                        {job.description}
+                      </p>
+                      <div className="mt-4 space-y-2">
+                        {job.budget && (
+                          <div className="flex items-center space-x-2">
+                            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                            <p className="text-green-600 font-semibold">
+                              Budget: ${job.budget}
+                            </p>
+                          </div>
+                        )}
+                        {job.deadline && (
+                          <div className="flex items-center space-x-2">
+                            <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                            <p className="text-gray-600">
+                              Deadline:{" "}
+                              {new Date(job.deadline).toLocaleDateString()}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                    <Link
+                      to={`/job/${job.id}`}
+                      className="mt-6 w-full px-4 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-lg text-center font-medium transition-all duration-300 transform group-hover:scale-105 shadow-md hover:shadow-lg"
+                    >
+                      View Details
+                    </Link>
+                  </div>
+                ))
+              )}
+            </div>
           </div>
 
           {/* View More Button for "All" category */}
