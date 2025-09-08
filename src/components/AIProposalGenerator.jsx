@@ -11,19 +11,13 @@ const AIProposalGenerator = ({ jobDescription, onProposalGenerated }) => {
   const generateProposal = async () => {
     setIsLoading(true);
     try {
-      const response = await api.apiFetch("/api/ai/generate-proposal/", {
-        method: "POST",
-        body: {
-          job_description: jobDescription,
-        },
+      const response = await api.post("/ai/generate-proposal/", {
+        job_description: jobDescription,
       });
-      setGeneratedProposal(response.generated_proposal);
+      setGeneratedProposal(response.data.generated_proposal);
     } catch (error) {
       console.error("Error generating proposal:", error);
-      console.error("Error status:", error.status);
-      console.error("Error details:", error.data || error.message);
-      console.error("Job description:", jobDescription);
-      // alert("Failed to generate proposal. Please try again.");
+      alert("Failed to generate proposal. Please try again.");
     }
     setIsLoading(false);
   };

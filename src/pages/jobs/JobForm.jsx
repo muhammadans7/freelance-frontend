@@ -55,32 +55,47 @@ export default function JobForm({ onSubmit }) {
   };
 
   const addSkill = () => {
-    if (
-      currentSkill.trim() &&
-      !formData.skills_required.includes(currentSkill.trim())
-    ) {
-      setFormData({
-        ...formData,
-        skills_required: [...formData.skills_required, currentSkill.trim()],
-      });
-      setCurrentSkill("");
+    const trimmedSkill = currentSkill.trim();
+
+    if (!trimmedSkill) {
+      return;
     }
+
+    if (trimmedSkill.length < 2) {
+      setError("Skill must be at least 2 characters long.");
+      return;
+    }
+
+    if (trimmedSkill.length > 50) {
+      setError("Skill must be 50 characters or fewer.");
+      return;
+    }
+
+    if (formData.skills_required.includes(trimmedSkill)) {
+      setError("This skill is already added.");
+      return;
+    }
+
+    if (formData.skills_required.length >= 20) {
+      setError("You can add maximum 20 skills.");
+      return;
+    }
+
+    setFormData((prev) => ({
+      ...prev,
+      skills_required: [...prev.skills_required, trimmedSkill],
+    }));
+    setCurrentSkill("");
+    setError(""); // Clear any previous errors
   };
 
   const removeSkill = (skillToRemove) => {
-    setFormData({
-      ...formData,
-      skills_required: formData.skills_required.filter(
+    setFormData((prev) => ({
+      ...prev,
+      skills_required: prev.skills_required.filter(
         (skill) => skill !== skillToRemove
       ),
-    });
-  };
-
-  const handleAIDescriptionGenerated = (generatedDescription) => {
-    setFormData({
-      ...formData,
-      description: generatedDescription,
-    });
+    }));
   };
 
   const handleSubmit = (e) => {
