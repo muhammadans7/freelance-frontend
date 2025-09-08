@@ -20,7 +20,7 @@ export default function SubmitProposal() {
         cover_letter: coverLetter,
         proposed_rate: proposedRate,
       };
-     
+
       console.log("Submit Proposal Payload:", payload);
       setSuccess("Proposal submitted successfully");
       setCoverLetter("");
@@ -41,12 +41,12 @@ export default function SubmitProposal() {
         onSubmit={handleSubmit}
         className="bg-white rounded-xl shadow-md p-6 flex flex-col gap-4"
       >
-        <label className="flex flex-col text-gray-700">
+        <label className="block text-gray-700">
           Cover Letter
           <textarea
             value={coverLetter}
             onChange={(e) => setCoverLetter(e.target.value)}
-            className="mt-2 p-2 border rounded-md border-green-200 focus:outline-none focus:ring-2 focus:ring-green-300"
+            className="mt-2 p-2 border rounded-md border-green-200 focus:outline-none focus:ring-2 focus:ring-green-300 w-full"
             rows={6}
             required
           />

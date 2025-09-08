@@ -30,17 +30,20 @@ const AIPlatformAssistant = () => {
     ]);
 
     try {
-      const response = await api.post("/ai/platform-assistant/", {
-        question: currentQuestion,
-        user_type: userType,
+      const response = await api.apiFetch("/api/ai/platform-assistant/", {
+        method: "POST",
+        body: {
+          question: currentQuestion,
+          user_type: userType,
+        },
       });
 
       // Add response to chat history
       setChatHistory((prev) => [
         ...prev,
-        { type: "response", content: response.data.response },
+        { type: "response", content: response.response },
       ]);
-      setResponse(response.data.response);
+      setResponse(response.response);
     } catch (error) {
       console.error("Error getting assistance:", error);
       setChatHistory((prev) => [

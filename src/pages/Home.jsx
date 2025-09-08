@@ -263,7 +263,7 @@ export default function Home() {
                 onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                 className="px-8 py-4 bg-white text-blue-600 hover:text-blue-700 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
               >
-                Post Your First Job
+                Post a Job
               </Link>
             )}
 

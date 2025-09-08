@@ -78,6 +78,7 @@ export default function App() {
             element={<ClientProposalsOverview />}
           />
         </Routes>
+
         <ToastContainer
           position="top-right"
           autoClose={5000}

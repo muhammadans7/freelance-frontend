@@ -8,9 +8,9 @@ export default defineConfig({
     host: true, // This allows external connections
     port: 5173,
     proxy: {
-      // Proxy any request starting with /api to the Django backend running on localhost:8001 (dev docker)
+      // Proxy any request starting with /api to the Django backend running on localhost:8001 (docker)
       "/api": {
-        target: "http://localhost:8001", // Dev backend runs on port 8001
+        target: "http://localhost:8001", // Docker backend runs on port 8001
         changeOrigin: true,
         secure: false,
         ws: true,
