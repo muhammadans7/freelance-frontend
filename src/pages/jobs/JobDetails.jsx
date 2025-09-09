@@ -19,23 +19,48 @@ export default function JobDetails() {
   });
   const [submitting, setSubmitting] = useState(false);
   const [hasProposal, setHasProposal] = useState(false);
+  const [authChecking, setAuthChecking] = useState(true);
 
   useEffect(() => {
-    const fetchJobDetails = async () => {
-      try {
-        // Get user role
-        const userRes = await api.apiFetch("/api/auth/me/", { method: "GET" });
-        setUserRole(userRes.role);
-        setCurrentUser(userRes);
+    // Immediate synchronous auth check
+    const token = api.getToken();
+    if (!token) {
+      // No delay needed - redirect immediately for better UX
+      navigate("/login", {
+        replace: true,
+        state: { from: `/job/${id}` },
+      });
+      return;
+    }
 
-        // Get job details - we'll need to implement this endpoint or use existing one
+    // If we have a token, proceed with async verification
+    const fetchJobDetails = async () => {
+      setAuthChecking(false); // Token exists, proceeding
+
+      try {
+        // User has a token - verify it's valid and get user info
+        let userRes = null;
+        try {
+          userRes = await api.apiFetch("/api/auth/me/", { method: "GET" });
+          setUserRole(userRes.role);
+          setCurrentUser(userRes);
+        } catch (authErr) {
+          // Token is invalid - redirect to login immediately
+          navigate("/login", {
+            replace: true,
+            state: { from: `/job/${id}` },
+          });
+          return;
+        }
+
+        // Get job details
         const jobRes = await api.apiFetch(`/api/jobs/${id}/`, {
           method: "GET",
         });
         setJob(jobRes);
 
         // Check if freelancer already has a proposal for this job
-        if (userRes.role === "freelancer") {
+        if (userRes && userRes.role === "freelancer") {
           try {
             await api.apiFetch(`/api/jobs/${id}/proposals/`, { method: "GET" });
             setHasProposal(true);
@@ -53,8 +78,8 @@ export default function JobDetails() {
       }
     };
 
-    fetchJobDetails();
-  }, [id]);
+    fetchJobDetails(); // Call the async function
+  }, [id, navigate]);
 
   const handleProposalSubmit = async () => {
     if (!proposalData.cover_letter.trim()) {
@@ -132,15 +157,17 @@ export default function JobDetails() {
     return types[type] || type;
   };
 
-  if (loading) {
+  if (loading || authChecking) {
     return (
       <MainLayout>
         <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 py-8">
           <div className="max-w-4xl mx-auto px-4">
             <div className="flex justify-center items-center h-64">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600"></div>
-              <span className="ml-4 text-green-700 text-lg">
-                Loading job details...
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-600"></div>
+              <span className="ml-3 text-green-700 text-sm">
+                {authChecking
+                  ? "Verifying access..."
+                  : "Loading job details..."}
               </span>
             </div>
           </div>

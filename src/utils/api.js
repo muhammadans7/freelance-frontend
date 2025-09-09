@@ -69,7 +69,13 @@ export async function apiFetch(path, options = {}, attemptRefresh = true) {
   }
 
   if (!res.ok) {
-    if (res.status === 401 && attemptRefresh) {
+    // Don't attempt refresh for login/signup endpoints
+    const isAuthEndpoint =
+      path.includes("/auth/login") ||
+      path.includes("/auth/signup") ||
+      path.includes("/verify-otp");
+
+    if (res.status === 401 && attemptRefresh && !isAuthEndpoint) {
       try {
         await doRefresh();
         return apiFetch(path, options, false);

@@ -465,17 +465,10 @@ export default function Signup() {
                   <span>
                     By signing up, you agree to our{" "}
                     <Link
-                      to="/terms"
+                      to="/terms-privacy"
                       className="text-blue-600 hover:text-blue-500 underline font-medium"
                     >
-                      Terms
-                    </Link>{" "}
-                    and{" "}
-                    <Link
-                      to="/privacy"
-                      className="text-blue-600 hover:text-blue-500 underline font-medium"
-                    >
-                      Privacy Policy
+                      Terms and Privacy Policy
                     </Link>
                   </span>
                 </div>

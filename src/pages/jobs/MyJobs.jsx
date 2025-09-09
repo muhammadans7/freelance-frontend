@@ -24,13 +24,18 @@ export default function MyJobs() {
         setJobs(response.jobs || []);
       } catch (err) {
         console.error("Error fetching jobs:", err);
-        const errorMessage =
-          err?.error ||
-          err?.message ||
-          err?.data?.error ||
-          err?.data?.message ||
-          "Unable to load jobs. Please try again later.";
-        setError(errorMessage);
+        // If backend returns 404 for "no jobs", treat it as an empty list
+        if (err?.status === 404) {
+          setJobs([]);
+        } else {
+          const errorMessage =
+            err?.error ||
+            err?.message ||
+            err?.data?.error ||
+            err?.data?.message ||
+            "Unable to load jobs. Please try again later.";
+          setError(errorMessage);
+        }
       } finally {
         setLoading(false);
       }
@@ -123,12 +128,12 @@ export default function MyJobs() {
   if (jobs.length === 0) {
     return (
       <MainLayout>
-        <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 py-8">
-          <div className="max-w-7xl mx-auto px-4">
-            <div className="bg-white rounded-2xl shadow-xl p-8 text-center">
-              <div className="w-24 h-24 mx-auto mb-6 bg-green-100 rounded-full flex items-center justify-center">
+        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">
+          <div className="flex flex-col justify-center items-center h-screen">
+            <div className="text-center max-w-md mx-auto px-6">
+              <div className="w-24 h-24 bg-gradient-to-br from-blue-400 via-purple-500 to-indigo-600 rounded-3xl flex items-center justify-center mx-auto mb-8 transform rotate-12">
                 <svg
-                  className="w-12 h-12 text-green-600"
+                  className="w-12 h-12 text-white transform -rotate-12"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -137,22 +142,17 @@ export default function MyJobs() {
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth={2}
-                    d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2-2v2m8 0H8m8 0v2a2 2 0 002 2M8 6v2a2 2 0 002 2h4a2 2 0 002-2V6m0 0H8"
+                    d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
                   />
                 </svg>
               </div>
-              <h2 className="text-2xl font-bold text-gray-800 mb-4">
-                No Jobs Posted Yet
+              <h2 className="text-2xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent mb-4">
+                No Jobs Available
               </h2>
-              <p className="text-gray-600 mb-8">
-                Start by posting your first job to find talented freelancers.
+              <p className="text-gray-600 text-lg leading-relaxed">
+                Great opportunities are on their way! Check back soon for new
+                exciting projects.
               </p>
-              <Link
-                to="/jobs"
-                className="inline-block px-8 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-semibold"
-              >
-                Post Your First Job
-              </Link>
             </div>
           </div>
         </div>

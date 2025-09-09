@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
 import api from "../../utils/api";
 
 export default function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const from = location.state?.from || "/"; // Get redirect path or default to home
   const [form, setForm] = useState({
     email: "",
     password: "",
@@ -54,12 +56,34 @@ export default function Login() {
         const refresh = res?.tokens?.refresh || res?.refresh;
         if (access) api.setToken(access);
         if (refresh && api.setRefreshToken) api.setRefreshToken(refresh);
-        navigate("/");
+        navigate(from, { replace: true }); // Redirect to intended destination
       } catch (err) {
         if (err?.data?.message) {
+          // Use the specific error message from the backend
           setBanner({ type: "error", text: err.data.message });
           return;
         }
+        if (err?.data && typeof err.data === "object") {
+          const serverErrors = {};
+          let hasFieldError = false;
+          if (err.data.email) {
+            serverErrors.email = err.data.email;
+            hasFieldError = true;
+          }
+          if (err.data.password) {
+            serverErrors.password = err.data.password;
+            hasFieldError = true;
+          }
+          if (hasFieldError) {
+            setErrors((s) => ({ ...s, ...serverErrors }));
+            setBanner({
+              type: "error",
+              text: "Please fix the highlighted errors.",
+            });
+            return;
+          }
+        }
+        setBanner({ type: "error", text: err.message || "Login failed" });
         if (err?.data && typeof err.data === "object") {
           const serverErrors = {};
           let hasFieldError = false;
@@ -341,12 +365,11 @@ export default function Login() {
         <div className="mt-8 text-center text-sm text-gray-500">
           <p>
             By signing in, you agree to our{" "}
-            <Link to="/terms" className="text-blue-600 hover:text-blue-700">
-              Terms of Service
-            </Link>{" "}
-            and{" "}
-            <Link to="/privacy" className="text-blue-600 hover:text-blue-700">
-              Privacy Policy
+            <Link
+              to="/terms-privacy"
+              className="text-blue-600 hover:text-blue-700"
+            >
+              Terms of Service and Privacy Policy
             </Link>
           </p>
         </div>
