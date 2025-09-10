@@ -292,7 +292,7 @@ export default function JobDetails() {
                 )}
 
               {/* Client Information */}
-              <div className="bg-white rounded-2xl shadow-xl p-8">
+              <div className="bg-white rounded-2xl shadow-xl p-6">
                 <h2 className="text-2xl font-bold text-gray-800 mb-4">
                   About the Client
                 </h2>
